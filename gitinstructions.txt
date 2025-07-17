@@ -1,0 +1,53 @@
+# Copilot Instructions for SimulationAI
+
+## Project Overview
+- This project simulates an autonomous system with NPCs, zones, and environmental factors, using a symbolic 7-zone model.
+- Main logic is in `newworld.py`. NPC logic is imported from an external module `npcday` (not included here).
+- The simulation tracks food, mood, psi, storms, and infrastructure across zones and NPCs, with daily cycles and reporting.
+
+## Architecture & Data Flow
+- **Zones**: Defined in `newworld.py` as `Zone` dataclass instances, each with food, pressure, and NPCs.
+- **NPCs**: Created in `AutonomousSystemManager.create_npc_population()`, assigned to zones, and have attributes like mood, reserves, and behavior outputs.
+- **Daily Cycle**: `AutonomousSystemManager.execute_daily_cycle()` updates environment, NPCs, zones, and handles food, storms, and deliveries.
+- **Reporting**: Results are printed and (optionally) exported as CSV and PNG. File export can be disabled by commenting out lines in `generate_final_report()`.
+
+## Key Patterns & Conventions
+- **Zone and NPC assignment**: NPCs are distributed across zones and roles at creation. Delivery NPCs are assigned symbolic routes.
+- **Food logic**: Food is produced, decays, and is transferred between zones based on surplus/deficit and delivery NPCs.
+- **Behavior output**: NPCs use a `behavior_output` dict to communicate daily actions and effects.
+- **Storms**: Triggered by collective psychic force, affecting mood, stress, and infrastructure.
+- **Simulation parameters**: Controlled via command-line arguments (see `main()` in `newworld.py`).
+
+## Developer Workflows
+- **Run simulation**: `python newworld.py --simulation_days 30 --population_size 1000 --show_plots --verbose`
+- **Disable file export**: Comment out `df.to_csv(...)`, `storm_df.to_csv(...)`, and `plt.savefig(...)` in `generate_final_report()` and `create_system_visualization()`.
+- **Add new NPC logic**: Extend the `NPC` class in `npcday.py` and update how `behavior_output` is set/used.
+- **Add new zone types or roles**: Update `ZONE_TYPES`, `ZONE_ROLES`, and related logic in `newworld.py`.
+
+
+## Integration Points
+### npcday.py
+- Provides two main dataclasses:
+  - `Project`: Holds project name, target, and progress for NPCs.
+  - `NPC`: Core agent class with attributes for mood, attention, anchor_weights, economic_stability, psi_node_level, psi_resistance, cci, anomaly_stress, reserves, health, fatigue, memory, social_graph, reputation, routines, projects, behavior_output, money, and mixed_emotions.
+- Key NPC methods:
+  - `compute_inputs(environment, social, global_state)`: Updates internal state based on environment, social, and global factors. Handles emotion mixing if `MixingMatrix.json` is present.
+  - `decide_actions()`: Determines daily actions, psi emission, social/trade activity, and project progress. Updates `behavior_output` dict.
+  - `end_of_day_update()`: Applies fatigue, health, and resource changes at day end.
+  - `attempt_food_purchase(economy_engine)`: (Optional) Handles food purchase logic if an economy engine is provided.
+- Integration: The simulation in `newworld.py` expects these methods and attributes for each NPC. Extend or modify NPC behavior by updating these methods.
+
+
+### External data
+- `MixingMatrix.json` is required for emotion mixing in NPC computations. Place this file in the project root or a `data/` directory. If missing, emotion mixing will be skipped and `mixed_emotions` will be empty.
+- When setting up or copying the repository, always include `MixingMatrix.json` in the appropriate directory to ensure reproducible results.
+
+## Examples
+- See `AutonomousSystemManager.create_npc_population()` for population setup using `NPC` and `Project`.
+- See `NPC.compute_inputs()` and `decide_actions()` in `npcday.py` for agent logic.
+- See `execute_daily_cycle()` for the main simulation loop.
+- See `generate_final_report()` for reporting/export logic.
+
+---
+
+If any section is unclear or missing details, please provide feedback for further refinement.
