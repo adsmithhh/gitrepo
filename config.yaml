@@ -1,0 +1,98 @@
+zones:
+  - name: Verdant Basin
+    role: agriculture
+    pressure: 0.2
+    connections: [Echo Hollow, Dustchant Plateau]
+  - name: Echo Hollow
+    role: trade_hub
+    pressure: 0.7
+    connections: [Verdant Basin, Ashen Spires, Sunveil Expanse]
+  - name: Ashen Spires
+    role: starved_city
+    pressure: 0.6
+    connections: [Echo Hollow, Fractline Enclave]
+  - name: Sunveil Expanse
+    role: trade_hub
+    pressure: 0.4
+    connections: [Echo Hollow, Hollow Meridian]
+  - name: Hollow Meridian
+    role: symbolic_conflict
+    pressure: 0.8
+    connections: [Sunveil Expanse, Fractline Enclave]
+  - name: Fractline Enclave
+    role: starved_city
+    pressure: 0.5
+    connections: [Ashen Spires, Hollow Meridian]
+  - name: Dustchant Plateau
+    role: agriculture
+    pressure: 0.3
+    connections: [Verdant Basin]
+
+symbolic_routes:
+  - [Dustchant Plateau, Verdant Basin]
+  - [Verdant Basin, Echo Hollow]
+  - [Echo Hollow, Ashen Spires]
+  - [Ashen Spires, Fractline Enclave]
+  - [Sunveil Expanse, Echo Hollow]
+  - [Sunveil Expanse, Hollow Meridian]
+  - [Hollow Meridian, Fractline Enclave]
+
+npc_tiers:
+  0: Base-Reactive
+  1: Symbol-Loaded
+  2: Recursion-Reflective
+  3: Faction-Linked
+  4: DSP Camouflaged
+  -1: Null-Zone Resonant
+
+npc_template:
+  mood: {mean: 0.0, std: 0.3}
+  attention: {min: 0.2, max: 0.8}
+  anchor_weights:
+    fear: {min: 0.1, max: 0.5}
+    hope: {min: 0.3, max: 0.9}
+  economic_stability: {min: 0.3, max: 0.9}
+  psi_node_level: {min: 0.1, max: 0.6}
+  psi_resistance: {min: 0.0, max: 0.4}
+  cci: {min: 0.2, max: 0.8}
+  anomaly_stress: {min: 0.0, max: 0.2}
+  reserves:
+    food: {min: 10, max: 50}
+    money: {min: 20, max: 100}
+    mana: {min: 10, max: 50}
+  health: 1.0
+  fatigue: 0.0
+  reputation: {min: 0.2, max: 0.8}
+  routines:
+    market_day: {min: 0, max: 6}
+  projects:
+    - name: Farm
+      target: 100.0
+
+sil_template:
+  slv: {min: 0.0, max: 1.0}
+  isf: {min: 0.0, max: 1.0}
+  dfr: {min: 0.0, max: 1.0}
+
+simulation:
+  population_size: 1000
+  simulation_days: 30
+  show_plots: false
+  verbose: false
+
+environment:
+  psi_field: 0.3
+  resource_avail: 0.8
+  symbolic_weather: 0.1
+
+social:
+  gossip_intensity: 0.1
+  task_requests: 2
+  market_price: 0.7
+
+infrastructure_status:
+  stability: 1.0
+  population_sanity: 1.0
+  storm_resistance: 1.0
+
+# You can add more sections for other static data as needed.
